@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OnTime Delivery</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; }
+    header { text-align: center; background: #e63946; color: white; padding: 15px; }
+    main { max-width: 500px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    input, button { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ddd; }
+    button { background: #e63946; color: white; font-weight: bold; border: none; cursor: pointer; }
+    button:hover { background: #d62828; }
+    footer { text-align: center; padding: 10px; font-size: 0.9rem; color: #555; }
+  </style>
+  <script>
+    function showQuote() {
+      const from = document.getElementById("from").value;
+      const to = document.getElementById("to").value;
+      const weight = parseFloat(document.getElementById("weight").value) || 0;
+      const price = 5 + weight * 2 + (from.toLowerCase() !== to.toLowerCase() ? 10 : 0);
+      const etaDays = from.toLowerCase() === to.toLowerCase() ? 1 : 2;
+      const eta = new Date(); eta.setDate(eta.getDate() + etaDays);
+      document.getElementById("result").innerText =
+        `Price: $${price.toFixed(2)} | Estimated Delivery: ${eta.toDateString()}`;
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>OnTime Delivery Services</h1>
+    <p>Fast • Reliable • Canada-Wide</p>
+  </header>
+
+  <main>
+    <h2>Get a Quick Quote</h2>
+    <input id="from" placeholder="From (City)" required>
+    <input id="to" placeholder="To (City)" required>
+    <input id="weight" type="number" placeholder="Weight (kg)" required>
+    <button onclick="showQuote()">Get Price</button>
+    <p id="result" style="font-weight:bold; text-align:center; margin-top:10px;"></p>
+  </main>
+
+  <footer>
+    📞 Mantej: 604-724-5541 | 📞 Bhav: 250-408-4441 <br>
+    ✉️ <a href="mailto:otetdelivery@gmail.com">otetdelivery@gmail.com</a>
+  </footer>
+</body>
+</html>
